@@ -28,7 +28,7 @@ streamlit run dash.py
 
 ![Vista previa general](./img/dashboard_gral_2.png)
 
-![Vista con datos filtrados](.img/dashboard_filtro_1.png)
+![Vista con datos filtrados](./img/dashboard_filtro_1.png)
 
 ## Aclaraciones
 
