@@ -37,4 +37,4 @@ hecho a mano por mí, el dashboard está hecho por Gemini mediante [Streamlit](h
 aprovechar este primer intento para aprender las bases de un dash sencillo hecho con Streamlit, para poder replicarlo o
 usarlo de inspiración para otros proyectos.
 
-[Fuente de datos](https://data.buenosaires.gob.ar/ar/dataset/subte-viajes-molinetes/resource/9faf4137-63c9-4f15-848c-248c166b54ea)
+[Fuente de datos](https://data.buenosaires.gob.ar/ar/dataset/subte-viajes-molinetes?q=2024&sort=metadata_modified+desc)
