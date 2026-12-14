@@ -24,7 +24,7 @@ uv run streamlit run dash.py
 
 El repo ya incluye `master_dataset.parquet`, así que el dashboard funciona sin descargar nada. Para regenerarlo desde los datos crudos:
 
-1. Descargá los CSV de 2024 de [Subte: viajes por molinetes](https://data.buenosaires.gob.ar/dataset/subte-viajes-molinetes) en la carpeta `datos_molinetes/`.
+1. Descargá los CSV de 2024 de [Subte: viajes por molinetes](https://data.buenosaires.gob.ar/ar/dataset/subte-viajes-molinetes) en la carpeta `datos_molinetes/`.
 2. Corré:
 
 ```bash

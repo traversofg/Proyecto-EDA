@@ -55,7 +55,7 @@ def armar_dataset(carpeta: Path) -> pd.DataFrame:
     if not archivos:
         raise FileNotFoundError(
             f'No hay CSV en {carpeta}. Descargalos de '
-            'https://data.buenosaires.gob.ar/dataset/subte-viajes-molinetes'
+            'https://data.buenosaires.gob.ar/ar/dataset/subte-viajes-molinetes'
         )
 
     partes = []
