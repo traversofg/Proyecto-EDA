@@ -1,40 +1,44 @@
-# Proyecto de Analisis Exploratorio de Datos + Dashboard
+# Pasajeros del subte de Buenos Aires
 
-Este proyecto tiene el único objetivo de empezar a jugar un poco con un dataset: limpiarlo, filtarlo, graficarlo, etc.
-La idea es terminar con un dashboard web sencillo en el que podamos ver la info contenida en el dataset de manera limpia y ordenada.
+Pipeline y dashboard con los datos abiertos del GCBA sobre los molinetes del subte en 2024: cuántos pasajeros pasan por cada estación, línea y franja de 15 minutos.
 
-El dataset que vamos a usar es uno ofrecido por el GCBA con información de cantidad de pasajeros que pasan por un molinete de subte,
-separado por día, hora (intervalos de 15 min), línea, estación, molinete, medio de pago
+![Vista general del dashboard](./img/dashboard_gral_1.png)
 
-Por el momento, todo esto corre de manera local. En caso de querer correr esto en tu PC, clonás este repo y hacés una de estas dos:
+## Qué hace
 
-1. Con 'uv':
+1. **`armar_dataset.py`** toma los CSV mensuales del GCBA (más de 1 GB en total, unos 30 archivos) y los convierte en un único dataset de 2,2 millones de filas en formato parquet (3,4 MB). En el camino:
+   - normaliza los formatos, que no son iguales todos los meses (algunos traen cada línea entre comillas, otros `;;` de más al final, y cambia el encoding);
+   - suma los pasajeros de todos los molinetes de cada estación;
+   - pasa las fechas a `datetime` y recorta los horarios a `HH:MM`.
+2. **`dash.py`** es un dashboard en [Streamlit](https://streamlit.io/) que lee ese parquet y permite filtrar por rango de fechas, línea y estación.
+
+Los notebooks (`primer_scratch.ipynb`, `merge.ipynb`) son la exploración inicial de la que salió el script.
+
+## Cómo correrlo
+
+Con [uv](https://docs.astral.sh/uv/):
+
 ```bash
 uv run streamlit run dash.py
 ```
 
-2. Con '.venv':
+El repo ya incluye `master_dataset.parquet`, así que el dashboard funciona sin descargar nada. Para regenerarlo desde los datos crudos:
+
+1. Descargá los CSV de 2024 de [Subte: viajes por molinetes](https://data.buenosaires.gob.ar/ar/dataset/subte-viajes-molinetes) en la carpeta `datos_molinetes/`.
+2. Corré:
+
 ```bash
-python -m venv .venv
-
-.venv\Scripts\activate
-
-streamlit run dash.py
+uv run armar_dataset.py
 ```
 
-## Pequeña demostración del funcionamiento actual
+## Más capturas
 
-![Vista previa general](./img/dashboard_gral_1.png)
+![Vista general, segunda parte](./img/dashboard_gral_2.png)
 
-![Vista previa general](./img/dashboard_gral_2.png)
+![Vista con filtros aplicados](./img/dashboard_filtro_1.png)
 
-![Vista con datos filtrados](./img/dashboard_filtro_1.png)
+## Notas
 
-## Aclaraciones
+La carga, la limpieza y la unificación de los datos son mías. La interfaz del dashboard la armé con ayuda de Gemini, como forma de aprender Streamlit.
 
-Si bien la carga de datos, la limpieza de los dataframes, el merge de los mismos y todo lo que respecta a los datos está
-hecho a mano por mí, el dashboard está hecho por Gemini mediante [Streamlit](https://streamlit.io/). La idea un poco era
-aprovechar este primer intento para aprender las bases de un dash sencillo hecho con Streamlit, para poder replicarlo o
-usarlo de inspiración para otros proyectos.
-
-[Fuente de datos](https://data.buenosaires.gob.ar/ar/dataset/subte-viajes-molinetes?q=2024&sort=metadata_modified+desc)
+**Próximo paso:** que la descarga mensual de los datos y la regeneración del dataset corran solas con GitHub Actions, y publicar el dashboard en Streamlit Community Cloud.

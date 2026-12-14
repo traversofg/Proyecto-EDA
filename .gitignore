@@ -8,3 +8,9 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Datos crudos: se descargan del GCBA (ver README)
+datos_molinetes/
+
+# Jupyter
+.ipynb_checkpoints/
